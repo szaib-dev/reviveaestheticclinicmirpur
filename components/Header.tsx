@@ -1,18 +1,20 @@
 'use client';
 import Brand from './Brand';
 
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Menu, X, Sparkles, Building2, UsersRound, BookOpen, MapPin, Phone } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
-import PractitionerContacts from './PractitionerContacts';
+import { clinic } from '@/lib/config';
 import BookingLink from './BookingLink';
 import Link from './PageTransitions';
 
 const links = [
   ['Treatments', '/treatments'], ['Our Clinic', '/about'], ['Specialists', '/specialists'],
-  ['Journal', '/journal'], ['Client voices', '/reviews'], ['Contact', '/contact'],
+  ['Journal', '/journal'], ['Contact', '/contact'],
 ];
+const menuIcons = [Sparkles, Building2, UsersRound, BookOpen, MapPin];
+const menuNotes = ['Skin, hair & aesthetic care', 'Get to know Revive', 'Meet your practitioners', 'Guides for your next step', 'Location, hours & enquiries'];
 const subscribeScroll = (notify: () => void) => {
   window.addEventListener('scroll', notify, { passive: true });
   return () => window.removeEventListener('scroll', notify);
@@ -99,17 +101,14 @@ export default function Header() {
           </button>
         </div>
         <div className="drawer-content">
-          <span className="drawer-eyebrow">REVIVE AESTHETICS / MIRPUR</span>
+          <div className="menu-intro"><span className="drawer-eyebrow">MAKE YOURSELF AT HOME</span><h2>How can we help?</h2></div>
           <nav id="mobile-navigation" aria-label="Mobile navigation">
-            {links.map(([label, url], index) => <Link key={url} href={url} style={{ '--item': index } as React.CSSProperties}
+            {links.map(([label, url], index) => { const Icon = menuIcons[index]; return <Link key={url} href={url} style={{ '--item': index } as React.CSSProperties}
               aria-current={path === url ? 'page' : undefined} onClick={closeMenu}>
-              <small aria-hidden="true">0{index + 1}</small><span>{label}</span><ArrowUpRight size={20} aria-hidden="true"/>
-            </Link>)}
+              <span className="menu-link-icon"><Icon size={21} aria-hidden="true"/></span><span className="menu-link-copy"><strong>{label}</strong><small>{menuNotes[index]}</small></span><ArrowUpRight className="menu-link-arrow" size={18} aria-hidden="true"/>
+            </Link>; })}
           </nav>
-          <BookingLink className="drawer-book" onClick={closeMenu}>
-            <span>Call to book</span><ArrowUpRight size={18} aria-hidden="true"/>
-          </BookingLink>
-          <div className="drawer-contact"><PractitionerContacts/></div>
+          <div className="menu-visit"><div><span className="eyebrow">LET’S TALK</span><p>Your next step starts here.</p></div><BookingLink className="drawer-book" onClick={closeMenu}><Phone size={17} aria-hidden="true"/><span>Call the clinic</span><ArrowRight size={18} aria-hidden="true"/></BookingLink><span className="menu-location"><MapPin size={14} aria-hidden="true"/>New Mirpur City, AJK · {clinic.landline.display}</span></div>
         </div>
       </div>, document.body)}
   </>;
