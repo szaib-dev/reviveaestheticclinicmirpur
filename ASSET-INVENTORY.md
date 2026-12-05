@@ -39,3 +39,7 @@ The public clinic gallery now uses the two original owner-supplied photos in pla
 - `clinic-facial-room.jpg`: `IMG-20261107-WA0011.jpg`, supplied by the owner.
 
 These originals are copied without retouching. Their captions say "Clinic photograph". Reception and seating retain their existing retouched images and captions. This supersedes the earlier treatment-room gallery selection described above.
+
+## London Dental reference redesign, December 2026
+
+Revive now uses the locally hosted Manrope font files and license from the owner's London Dental Clinic project. The homepage and inner pages follow that project's split layout, rounded cards, clear typography and spacious sections, with Revive's blush palette. The supplied Revive logo is used in navigation, footer, browser icon and Apple touch icon. Existing clinic information, original treatment-room photos, treatment routes and search metadata are retained.

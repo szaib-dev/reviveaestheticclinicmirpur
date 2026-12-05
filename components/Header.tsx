@@ -1,4 +1,5 @@
 'use client';
+import Brand from './Brand';
 
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
@@ -77,7 +78,7 @@ export default function Header() {
 
   return <>
     <header className={scrolled ? 'header solid' : 'header'} inert={open}>
-      <Link href="/" className="brand">REVIVE<span>AESTHETICS CLINIC</span></Link>
+      <Link href="/" className="brand"><Brand/></Link>
       <nav className="nav" aria-label="Main navigation">
         {links.map(([label, url]) => <Link key={url} href={url} aria-current={path === url ? 'page' : undefined}>{label}</Link>)}
         <BookingLink className="nav-book">Call to book<ArrowUpRight size={18} aria-hidden="true"/></BookingLink>
@@ -92,7 +93,7 @@ export default function Header() {
         role="dialog" aria-modal="true" aria-label="Navigation"
         onAnimationEnd={event => { if (closing && event.target === event.currentTarget) setMenu(null); }}>
         <div className="drawer-header">
-          <Link className="brand" href="/" onClick={closeMenu}>REVIVE<span>AESTHETICS CLINIC</span></Link>
+          <Link className="brand" href="/" onClick={closeMenu}><Brand/></Link>
           <button ref={closeButton} type="button" aria-label="Close navigation" className="drawer-close" onClick={closeMenu}>
             <X size={23} strokeWidth={1.6} aria-hidden="true"/>
           </button>

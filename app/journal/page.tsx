@@ -8,7 +8,7 @@ export const metadata = meta(
 );
 
 export default function Page() {
-  return <div className="section page">
+  return <div className="section page journal-page">
     <span className="eyebrow">THE REVIVE JOURNAL</span>
     <h1>Informed choices.<br/><em>A fresh perspective.</em></h1>
     <p className="lede">Explore skin, hair and aesthetic care, with questions to bring to your next consultation in Mirpur.</p>
