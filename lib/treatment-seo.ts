@@ -43,6 +43,8 @@ export const consultationTopics: Record<string, string> = {
 export const searchNames: Record<string, string> = {
   'hair-prp': 'Hair PRP Treatment',
   botox: 'Botox Consultations',
+  fillers: 'Dermal Filler Consultations',
+  'thread-treatments': 'Thread Lift Consultations',
   'acne-scar-consultation': 'Acne Care & Scar Consultations',
 };
 
